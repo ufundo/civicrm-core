@@ -102,6 +102,16 @@
           // This display won't update twice because of the debounce in getResultsPronto()
           this.$element.trigger('crmPopupFormSuccess');
         }
+
+        if (this.getAfformFacets()) {
+          const params = this.getApiParams('facet_counts');
+          crmApi4('SearchDisplay', 'run', params)
+            .then((result) => this.afFieldset.setFacetCounts(result))
+            .catch(() => {
+              CRM.alert(ts('Error loading option counts'), null, 'warning');
+              this.afFieldset.setFacetCounts('?');
+            });
+        }
       }
 
     };
