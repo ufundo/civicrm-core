@@ -65,7 +65,9 @@
       // and x are read from the band scale on each render (dc resets them from the scale before
       // this renderlet fires), so repeated renders do not accumulate the offset.
       if (displayCtrl._settings.seriesDisplayType === 'bar') {
+	 console.log('adding renderlet');
         displayCtrl.chart.on('renderlet.groupSeriesBars', () => {
+	 console.log('in renderlet');
           const chart = displayCtrl.chart;
           const seriesCount = chart.selectAll('g.sub').nodes().length;
           if (seriesCount < 2) {
@@ -75,10 +77,11 @@
           if (!Number.isFinite(bandWidth) || bandWidth <= 0) {
             return;
           }
-          const gap = Math.min(4, Math.floor(bandWidth / (seriesCount * 4)));
-          const barWidth = Math.max(1, Math.floor((bandWidth - (gap * (seriesCount - 1))) / seriesCount));
+          const seriesWidth = bandWidth / (seriesCount + 1);
+          const barWidth = Math.max(1, Math.floor(seriesWidth * 4 / 5));
+          const gap = Math.floor(seriesWidth - barWidth);
           for (let seriesIndex = 0; seriesIndex < seriesCount; seriesIndex++) {
-            const offset = seriesIndex * (barWidth + gap);
+            const offset = (seriesWidth + gap) / 2 + (seriesIndex * seriesWidth);
             // Use chart.selectAll (dc's bundled d3 — there is no global d3 here) and offset via
             // transform, which is absolute, so repeated renders do not accumulate the shift.
             chart.selectAll(`.sub._${seriesIndex} rect.bar`)
