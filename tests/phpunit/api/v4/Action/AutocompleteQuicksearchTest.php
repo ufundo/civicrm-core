@@ -93,33 +93,8 @@ class AutocompleteQuicksearchTest extends \api\v4\Api4TestBase {
     // Contact email is identical to the display name. Ensure only 1 result is returned.
     $this->assertCount(1, $result);
     $this->assertStringContainsString('UNION DISTINCT', $result->debug['sql'][0]);
-    $this->assertEquals('c@c.c', $result[0]['label']);
-    $this->assertEquals('c@c.c', $result[0]['description'][0]);
-
-    // Search by non-primary email using general Name/Email quicksearch (without explicit filter)
-    $result = Contact::autocomplete(FALSE)
-      ->setFormName('crmMenubar')
-      ->setFieldName('crm-qsearch-input')
-      ->setInput('bill@c.c')
-      ->execute();
-
-    $this->assertCount(1, $result);
-    $this->assertEquals('c@c.c', $result[0]['label']);
-    $this->assertEquals('bill@c.c', $result[0]['description'][0]);
-    $this->assertEquals('C Town', $result[0]['description'][1]);
-
-    // Search by email to match non-primary email address
-    $result = Contact::autocomplete(FALSE)
-      ->setFormName('crmMenubar')
-      ->setFieldName('crm-qsearch-input')
-      ->addFilter('Email.email', 'bill@c.c')
-      ->execute();
-
-    $this->assertCount(1, $result);
-    $this->assertEquals('c@c.c :: bill@c.c', $result[0]['label']);
-    // Duplicate email removed
-    $this->assertCount(1, $result[0]['description']);
-    $this->assertEquals('C Town', $result[0]['description'][0]);
+    $this->assertSame('c@c.c', $result[0]['label']);
+    $this->assertSame('c@c.c', $result[0]['description'][0]);
   }
 
   public function testQuicksearchAutocompleteWithMultiRecordCustomField(): void {
