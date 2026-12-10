@@ -452,17 +452,15 @@ class CRM_Core_Menu {
     $menuArray = self::items(TRUE);
     self::build($menuArray);
 
-    $daoFields = CRM_Core_DAO_Menu::fields();
-
     if (!$atomic || CRM_Core_Transaction::isActive()) {
-      self::saveItems($menuArray, $daoFields);
+      self::saveItems($menuArray);
       return;
     }
     // One transaction, so a concurrent request never routes on a partly written table: it sees
     // the empty table, calls self::rebuild() and waits on REBUILD_LOCK until the commit.
     $transaction = new CRM_Core_Transaction();
     try {
-      self::saveItems($menuArray, $daoFields);
+      self::saveItems($menuArray);
     }
     catch (Throwable $e) {
       $transaction->rollback();
@@ -471,45 +469,41 @@ class CRM_Core_Menu {
     $transaction->commit();
   }
 
-  private static function saveItems(array $menuArray, array $daoFields): void {
-    // TODO: can we save these in bulk rather than one at a time
+  private static function saveItems(array $menuArray): void {
+    $entityFields = CRM_Core_DAO_Menu::fields();
+    $domainId = CRM_Core_Config::domainID();
+    $serializedFields = self::$_serializedElements;
+
+    $records = [];
+
     foreach ($menuArray as $path => $item) {
-      $menu = new CRM_Core_DAO_Menu();
-      $menu->path = $path;
-      $menu->domain_id = CRM_Core_Config::domainID();
+      // get db-level fields
+      $record = array_intersect_key($item, $entityFields);
+      // serialize all other fields into module_data
+      $record['module_data'] = serialize(array_diff_key($item, $entityFields));
 
-      $menu->find(TRUE);
+      // add path and domain ID
+      $record['path'] = $path;
+      $record['domain_id'] = $domainId;
 
-      if (!CRM_Core_Config::isUpgradeMode() ||
-        CRM_Core_BAO_SchemaHandler::checkIfFieldExists('civicrm_menu', 'module_data', FALSE)
-      ) {
-        // Move unrecognized fields to $module_data.
-        $module_data = [];
-        foreach (array_keys($item) as $key) {
-          if (!isset($daoFields[$key])) {
-            $module_data[$key] = $item[$key];
-            unset($item[$key]);
-          }
-        }
-
-        $menu->module_data = serialize($module_data);
-      }
-
-      $menu->copyValues($item);
-
-      foreach (self::$_serializedElements as $element) {
-        if (!isset($item[$element]) ||
-          $item[$element] == 'null'
-        ) {
-          $menu->$element = NULL;
+      // ensure serialized fields are serialized
+      foreach ($serializedFields as $field) {
+        if (!isset($record[$field]) || $record[$field] == 'null') {
+          $record[$field] = NULL;
         }
         else {
-          $menu->$element = serialize($item[$element]);
+          $record[$field] = serialize($record[$field]);
         }
       }
 
-      $menu->save();
+      $records[] = $record;
     }
+
+    // TODO: construct a bulk sql insert?
+    // we shouldn't need to run hooks or formatters at this point
+    \Civi\Api4\Menu::save(FALSE)
+      ->setRecords($records)
+      ->execute();
   }
 
   /**
