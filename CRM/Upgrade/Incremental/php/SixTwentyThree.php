@@ -31,6 +31,7 @@ class CRM_Upgrade_Incremental_php_SixTwentyThree extends CRM_Upgrade_Incremental
     $this->addTask(ts('Upgrade DB to %1: SQL', [1 => $rev]), 'runSql', $rev);
     $this->addTask('Add Legal Name to the individual name fields in Display Preferences', 'addLegalNameEditOption');
     $this->addTask('Migrate version check Job to setting', 'migrateVersionCheckJobToSetting');
+    $this->addTask('Update Debugging nav item title', 'updateDebuggingNavItemTitle');
   }
 
   /**
@@ -55,6 +56,15 @@ class CRM_Upgrade_Incremental_php_SixTwentyThree extends CRM_Upgrade_Incremental
     \Civi::settings()->set('core_version_check', !!$isActive);
     \CRM_Core_DAO::executeQuery('DELETE FROM civicrm_job WHERE api_entity LIKE "job" AND api_action LIKE "version_check" AND domain_id = %1 LIMIT 1', [
       1 => [CRM_Core_Config::domainID(), 'Positive'],
+    ]);
+    return TRUE;
+  }
+
+  public static function updateDebuggingNavItemTitle(): bool {
+    $label = ts('System Checks and Debugging');
+    \CRM_Core_DAO::executeQuery('UPDATE civicrm_navigation SET label = "%2" WHERE name = "Debugging and Error Handling" AND domain_id = %1', [
+      1 => [CRM_Core_Config::domainID(), 'Positive'],
+      2 => [$label, 'String'],
     ]);
     return TRUE;
   }

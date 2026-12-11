@@ -1261,6 +1261,6 @@ return [
     'is_domain' => 1,
     'is_contact' => 0,
     'description' => ts('If enabled, CiviCRM will check periodically for important release announcements. Note that some anonymous system stats are sent to civicrm.org during this check.'),
-    'settings_pages' => ['debug' => ['weight' => 30]],
+    'settings_pages' => ['debug' => ['weight' => 30, 'section' => 'checks']],
   ],
 ];
