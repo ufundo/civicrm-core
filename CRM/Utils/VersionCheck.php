@@ -134,6 +134,11 @@ class CRM_Utils_VersionCheck {
    * Collect info about the site to be sent as pingback data.
    */
   private function collectStats() {
+    if (!\Civi::settings()->get('core_pingback_stats')) {
+      // opted out of additional stats
+      return;
+    }
+
     $localVersion = CRM_Utils_System::version();
 
     // Non-alpha versions dont report stats

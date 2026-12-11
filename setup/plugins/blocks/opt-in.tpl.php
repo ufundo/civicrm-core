@@ -11,7 +11,13 @@ endif; ?>
   <input class="optin-cb sr-only" style="display: none;" type="checkbox" name="civisetup[opt-in][versionCheck]" id="civisetup[opt-in][versionCheck]" value="1" <?php echo $model->extras['opt-in']['versionCheck'] ? 'checked' : ''; ?>>
   <label class="optin-box" for="civisetup[opt-in][versionCheck]">
     <span class="optin-label"><?php echo ts('Enable version check'); ?></span>
-    <span class="optin-desc"><?php echo ts('Check for important CiviCRM release announcements. Report anonymous usage statistics.'); ?></span>
+    <span class="optin-desc"><?php echo ts('Check for important CiviCRM release announcements.'); ?></span>
+  </label>
+
+  <input class="optin-cb sr-only" style="display: none;" type="checkbox" name="civisetup[opt-in][pingbackStats]" id="civisetup[opt-in][pingbackStats]" value="1" <?php echo $model->extras['opt-in']['pingbackStats'] ? 'checked' : ''; ?>>
+  <label class="optin-box" for="civisetup[opt-in][pingbackStats]">
+    <span class="optin-label"><?php echo ts('Include stats in pingback'); ?></span>
+    <span class="optin-desc"><?php echo ts('Report anonymous usage statistics. This helps us improve CiviCRM.'); ?></span>
   </label>
 
   <input class="optin-cb sr-only" style="display: none;" type="checkbox" name="civisetup[opt-in][empoweredBy]" id="civisetup[opt-in][empoweredBy]" value="1" <?php echo $model->extras['opt-in']['empoweredBy'] ? 'checked' : ''; ?>>
