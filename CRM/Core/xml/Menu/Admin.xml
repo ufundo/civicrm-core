@@ -443,7 +443,7 @@
   </item>
   <item>
      <path>civicrm/admin/setting/debug</path>
-     <title>Debugging</title>
+     <title>System Checks and Debugging</title>
      <page_callback>CRM_Admin_Form_Setting_Debugging</page_callback>
      <adminGroup>System Settings</adminGroup>
   </item>

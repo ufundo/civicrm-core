@@ -38,7 +38,7 @@ return [
     'pseudoconstant' => [
       'callback' => '\Civi\Core\AssetBuilder::getCacheModes',
     ],
-    'settings_pages' => ['debug' => ['weight' => 600]],
+    'settings_pages' => ['debug' => ['weight' => 600, 'section' => 'asset_loading']],
   ],
   // note: this setting is only exposed if the userFramework declares it has support
   // (currently only Drupal)
@@ -59,7 +59,7 @@ return [
       ts('Set this value to Yes if you want CiviCRM error/debugging messages to appear in your CMS error log.'),
       ts('In the case of Drupal, this will cause all CiviCRM error messages to appear in the Watchdog logs (assuming you have Watchdog enabled)'),
     ],
-    'settings_pages' => ['debug' => ['weight' => 100]],
+    'settings_pages' => ['debug' => ['weight' => 100, 'section' => 'debugging']],
   ],
   'debug_enabled' => [
     'group_name' => 'Developer Preferences',
@@ -82,7 +82,7 @@ return [
     'help_doc_url' => [
       'page' => 'dev/tools/debugging/#using-url-parameters',
     ],
-    'settings_pages' => ['debug' => ['weight' => 200]],
+    'settings_pages' => ['debug' => ['weight' => 200, 'section' => 'debugging']],
   ],
   'backtrace' => [
     'group_name' => 'Developer Preferences',
@@ -99,7 +99,7 @@ return [
     'help_doc_url' => [
       'page' => 'dev/tools/debugging/#displaying-a-backtrace',
     ],
-    'settings_pages' => ['debug' => ['weight' => 300]],
+    'settings_pages' => ['debug' => ['weight' => 300, 'section' => 'debugging']],
   ],
   'environment' => [
     'group_name' => 'Developer Preferences',
@@ -120,7 +120,7 @@ return [
     'on_change' => [
       'CRM_Core_BAO_Setting::onChangeEnvironmentSetting',
     ],
-    'settings_pages' => ['debug' => ['weight' => 400]],
+    'settings_pages' => ['debug' => ['weight' => 000, 'section' => 'debugging']],
   ],
   'esm_loader' => [
     'group_name' => 'Developer Preferences',
@@ -139,7 +139,7 @@ return [
     'is_contact' => 0,
     'help_text' => ts('Specify how to load ESM (JS) files. The "Default" mode is the supported option. Other options may assist with diagnosing or temporarily mitigating compatibility issues.'),
     'options' => ['auto' => ts('Default (Auto-detect)'), 'browser' => ts('Browser'), 'shim-fast' => ts('es-module-shims (fast mode)'), 'shim-slow' => ts('es-module-shims (slow mode)')],
-    'settings_pages' => ['debug' => ['weight' => 700]],
+    'settings_pages' => ['debug' => ['weight' => 700, 'section' => 'asset_loading']],
   ],
   'fatalErrorHandler' => [
     'group_name' => 'Developer Preferences',
@@ -154,6 +154,6 @@ return [
     'is_domain' => 1,
     'is_contact' => 0,
     'help_text' => ts('Enter the path and class for a custom PHP error-handling function if you want to override built-in CiviCRM error handling for your site.'),
-    'settings_pages' => ['debug' => ['weight' => 500]],
+    'settings_pages' => ['debug' => ['weight' => 500, 'section' => 'debugging']],
   ],
 ];
