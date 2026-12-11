@@ -55,4 +55,8 @@ if (!defined('CIVI_SETUP')) {
       \Civi::settings()->set('core_version_check', (bool) $m->extras['opt-in']['versionCheck']);
     }
 
+    if (isset($m->extras['opt-in']['pingbackStats'])) {
+      \Civi\Setup::log()->info(sprintf('[%s] Set pingbackStats', basename(__FILE__)));
+      \Civi::settings()->set('core_pingback_stats', (bool) $m->extras['opt-in']['pingbackStats']);
+    }
   }, \Civi\Setup::PRIORITY_LATE + 100);
