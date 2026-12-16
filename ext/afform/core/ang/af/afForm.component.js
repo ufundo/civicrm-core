@@ -299,6 +299,12 @@
           case 'IS NOT EMPTY':
             return !!val1;
 
+          case 'IS NULL':
+            return value === null;
+
+          case 'IS NOT NULL':
+            return !compareValues(value, 'IS NULL', expected);
+
           case 'CONTAINS':
           case 'NOT CONTAINS':
             if (Array.isArray(val1)) {
